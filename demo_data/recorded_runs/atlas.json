@@ -1,0 +1,571 @@
+{
+  "objective": "Assess evidence and transaction readiness",
+  "events": [
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Share_Purchase_Agreement.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Share_Purchase_Agreement.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Share_Purchase_Agreement.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Share_Purchase_Agreement.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Financial_Disclosure_Report.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Tax_Assessment_Notice.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Tax_Assessment_Notice.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Shareholder_Agreement.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Corporate_Ownership_Register.csv · Row 3",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Corporate_Ownership_Register.csv · Row 4",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Due_Diligence_Correspondence.docx · Paragraph 4",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Due_Diligence_Correspondence.docx · Paragraph 5",
+      "seconds": null
+    },
+    {
+      "tool": "calculate_exposure",
+      "status": "Recorded",
+      "detail": {
+        "total": "1200000",
+        "disclosed": "300000",
+        "undisclosed": "900000",
+        "representation_limit": "500000",
+        "excess": "400000"
+      },
+      "seconds": null
+    },
+    {
+      "tool": "analyze_ownership",
+      "status": "Recorded",
+      "detail": {
+        "first_total": "100",
+        "second_total": "100",
+        "owners": [
+          {
+            "owner": "Marina Vale",
+            "first": "60",
+            "second": "60",
+            "delta_points": "0"
+          },
+          {
+            "owner": "Tomas Rios",
+            "first": "25",
+            "second": "20",
+            "delta_points": "-5"
+          },
+          {
+            "owner": "Elisa Nobre",
+            "first": "15",
+            "second": "20",
+            "delta_points": "5"
+          }
+        ]
+      },
+      "seconds": null
+    },
+    {
+      "tool": "simulate_scenario",
+      "status": "Recorded",
+      "detail": {
+        "original": "2026-06-30",
+        "hypothetical": "2026-09-28",
+        "difference": "+90 days",
+        "limitation": "Hypothetical. Review the controlling terms, amendments, approvals and available remedies."
+      },
+      "seconds": null
+    }
+  ],
+  "changes": null,
+  "result": {
+    "summary": "The USD 18 million purchase still needs Elisa Nobre’s signature. The ownership records disagree, and the undisclosed tax exposure is above the agreement’s limit.",
+    "findings": [
+      {
+        "key": "tax",
+        "title": "Open tax exposure and representation",
+        "description": "The assessment totals BRL 1,200,000. After the BRL 300,000 already disclosed, BRL 900,000 remains. That is BRL 400,000 above the BRL 500,000 limit in the agreement.",
+        "category": "Tax documentation",
+        "severity": "High",
+        "evidence_status": "Disputed",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Undisclosed tax liabilities do not exceed BRL 500,000"
+          },
+          {
+            "document": "Financial_Disclosure_Report.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Previously disclosed tax exposure is BRL 300,000"
+          },
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Total unresolved tax exposure is BRL 1,200,000. This includes the BRL 300,000 previously disclosed."
+          }
+        ],
+        "counterevidence": [
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "The final amount and timing of payment remain open."
+          }
+        ],
+        "action": "Confirm the signing-date exposure, disclosure timing and scope of any seller protection.",
+        "lawyer_review": true
+      },
+      {
+        "key": "ownership",
+        "title": "Ownership schedules disagree",
+        "description": "The shareholder agreement lists Tomas Rios at 25% and Elisa Nobre at 15%. The ownership register lists each at 20%. Both sets of figures add up to 100%.",
+        "category": "Ownership verification",
+        "severity": "High",
+        "evidence_status": "Disputed",
+        "evidence": [
+          {
+            "document": "Shareholder_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Marina Vale holds 60%; Tomas Rios holds 25%; Elisa Nobre holds 15%."
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 3",
+            "quote": "Tomas Rios | 20"
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 4",
+            "quote": "Elisa Nobre | 20"
+          }
+        ],
+        "counterevidence": [],
+        "action": "Obtain the certified ledger and transfer history.",
+        "lawyer_review": true
+      },
+      {
+        "key": "approval",
+        "title": "Signed shareholder approval missing",
+        "description": "The deal team is waiting for Elisa Nobre’s signature.",
+        "category": "Required approvals",
+        "severity": "High",
+        "evidence_status": "Documented",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 4",
+            "quote": "Elisa Nobre's signed approval remains outstanding."
+          },
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "a certified ownership ledger"
+          }
+        ],
+        "counterevidence": [],
+        "action": "Obtain the signed consent or documented waiver.",
+        "lawyer_review": true
+      },
+      {
+        "key": "regulatory",
+        "title": "Regulatory review outstanding",
+        "description": "Counsel is waiting for updated market information.",
+        "category": "Outstanding legal questions",
+        "severity": "Medium",
+        "evidence_status": "Documented",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 5",
+            "quote": "The regulatory review is incomplete."
+          }
+        ],
+        "counterevidence": [],
+        "action": "Ask local counsel for a written assessment.",
+        "lawyer_review": true
+      }
+    ],
+    "financial": [
+      "The assessment totals BRL 1,200,000. After the BRL 300,000 already disclosed, BRL 900,000 remains.",
+      "That is BRL 400,000 above the BRL 500,000 limit in the agreement."
+    ],
+    "contradictions": [
+      "Ownership schedules assign five points differently to each minority holder.",
+      "Undisclosed tax exposure exceeds the representation threshold by BRL 400,000."
+    ],
+    "outstanding": [
+      "Confirm the signing-date exposure, disclosure timing and scope of any seller protection.",
+      "Obtain the certified ledger and transfer history.",
+      "Obtain the signed consent or documented waiver.",
+      "Ask local counsel for a written assessment."
+    ],
+    "actions": [
+      "Confirm the signing-date exposure, disclosure timing and scope of any seller protection.",
+      "Obtain the certified ledger and transfer history.",
+      "Obtain the signed consent or documented waiver."
+    ],
+    "limitations": [
+      "This review is based on sample records. Ask local counsel to check which legal rules apply.",
+      "The readiness score shows how complete the files are. A reviewer still needs to interpret them."
+    ],
+    "relationships": [
+      {
+        "source": "Alder Meridian Capital",
+        "target": "Canopy Circuit Tecnologia",
+        "relationship": "Proposed 80% acquisition",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "will acquire 80% of Canopy Circuit Tecnologia"
+          }
+        ]
+      },
+      {
+        "source": "Canopy Circuit Tecnologia",
+        "target": "Brazil",
+        "relationship": "Target jurisdiction",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "will acquire 80% of Canopy Circuit Tecnologia"
+          }
+        ]
+      },
+      {
+        "source": "Alder Meridian Capital",
+        "target": "United States",
+        "relationship": "Buyer jurisdiction",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "will acquire 80% of Canopy Circuit Tecnologia"
+          }
+        ]
+      },
+      {
+        "source": "Share Purchase Agreement",
+        "target": "Canopy Circuit Tecnologia",
+        "relationship": "Acquisition contract",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "will acquire 80% of Canopy Circuit Tecnologia"
+          }
+        ]
+      },
+      {
+        "source": "Tomas Rios",
+        "target": "Canopy Circuit Tecnologia",
+        "relationship": "Ownership disputed",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Shareholder_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Marina Vale holds 60%; Tomas Rios holds 25%; Elisa Nobre holds 15%."
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 3",
+            "quote": "Tomas Rios | 20"
+          }
+        ]
+      },
+      {
+        "source": "Elisa Nobre",
+        "target": "Canopy Circuit Tecnologia",
+        "relationship": "Ownership disputed",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Shareholder_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Marina Vale holds 60%; Tomas Rios holds 25%; Elisa Nobre holds 15%."
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 4",
+            "quote": "Elisa Nobre | 20"
+          }
+        ]
+      },
+      {
+        "source": "Elisa Nobre",
+        "target": "Closing approval",
+        "relationship": "Consent pending",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 4",
+            "quote": "Elisa Nobre's signed approval remains outstanding."
+          }
+        ]
+      },
+      {
+        "source": "Share Purchase Agreement",
+        "target": "Tax exposure",
+        "relationship": "Potential representation issue",
+        "status": "Inferred",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Undisclosed tax liabilities do not exceed BRL 500,000"
+          },
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Total unresolved tax exposure is BRL 1,200,000. This includes the BRL 300,000 previously disclosed."
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "finding_key": "tax",
+        "original": "The assessment totals BRL 1,200,000. After the BRL 300,000 already disclosed, BRL 900,000 remains.",
+        "supporting": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Undisclosed tax liabilities do not exceed BRL 500,000"
+          },
+          {
+            "document": "Financial_Disclosure_Report.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Previously disclosed tax exposure is BRL 300,000"
+          },
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Total unresolved tax exposure is BRL 1,200,000. This includes the BRL 300,000 previously disclosed."
+          }
+        ],
+        "counterevidence": [
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "The final amount and timing of payment remain open."
+          }
+        ],
+        "interpretation": "A revised assessment or later notice may change current exposure without determining the signing-date position.",
+        "revised": "Keep this as High priority and check when the buyer was told.",
+        "required": "Assessment history, notice chronology, final disclosure schedules and counsel review."
+      }
+    ],
+    "readiness": [
+      {
+        "category": "Corporate documentation",
+        "status": "Incomplete",
+        "reason": "Certified ledger pending.",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "a certified ownership ledger"
+          }
+        ]
+      },
+      {
+        "category": "Ownership verification",
+        "status": "Incomplete",
+        "reason": "The schedules conflict.",
+        "evidence": [
+          {
+            "document": "Shareholder_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Marina Vale holds 60%; Tomas Rios holds 25%; Elisa Nobre holds 15%."
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 3",
+            "quote": "Tomas Rios | 20"
+          },
+          {
+            "document": "Corporate_Ownership_Register.csv",
+            "version": 1,
+            "location": "Row 4",
+            "quote": "Elisa Nobre | 20"
+          }
+        ]
+      },
+      {
+        "category": "Financial disclosures",
+        "status": "Satisfied",
+        "reason": "Management tax disclosures are supplied.",
+        "evidence": [
+          {
+            "document": "Financial_Disclosure_Report.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Previously disclosed tax exposure is BRL 300,000"
+          }
+        ]
+      },
+      {
+        "category": "Tax documentation",
+        "status": "Incomplete",
+        "reason": "Exposure and timing require confirmation.",
+        "evidence": [
+          {
+            "document": "Tax_Assessment_Notice.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Total unresolved tax exposure is BRL 1,200,000. This includes the BRL 300,000 previously disclosed."
+          }
+        ]
+      },
+      {
+        "category": "Required approvals",
+        "status": "Incomplete",
+        "reason": "One signature remains outstanding.",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 4",
+            "quote": "Elisa Nobre's signed approval remains outstanding."
+          }
+        ]
+      },
+      {
+        "category": "Contractual obligations",
+        "status": "Satisfied",
+        "reason": "Closing conditions and outside date are documented.",
+        "evidence": [
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "a certified ownership ledger"
+          },
+          {
+            "document": "Share_Purchase_Agreement.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "The outside date is 31 August 2026."
+          }
+        ]
+      },
+      {
+        "category": "Closing conditions",
+        "status": "Incomplete",
+        "reason": "Approval and regulatory work remain open.",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 4",
+            "quote": "Elisa Nobre's signed approval remains outstanding."
+          },
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 5",
+            "quote": "The regulatory review is incomplete."
+          }
+        ]
+      },
+      {
+        "category": "Outstanding legal questions",
+        "status": "Unresolved",
+        "reason": "Filing analysis pending.",
+        "evidence": [
+          {
+            "document": "Due_Diligence_Correspondence.docx",
+            "version": 1,
+            "location": "Paragraph 5",
+            "quote": "The regulatory review is incomplete."
+          }
+        ]
+      }
+    ],
+    "resolved_keys": []
+  }
+}

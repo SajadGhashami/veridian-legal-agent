@@ -1,0 +1,15 @@
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+.venv/
+.deps/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite*
+*.db*
+private/
+uploads/
+*.log
+

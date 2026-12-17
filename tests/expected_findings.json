@@ -1,0 +1,22 @@
+{
+  "atlas": {
+    "initial_keys": ["tax", "ownership", "approval", "regulatory"],
+    "updated_keys": ["tax", "ownership", "approval", "regulatory"],
+    "initial_numbers": ["1,200,000", "300,000", "900,000", "400,000"],
+    "updated_numbers": ["450,000", "150,000"],
+    "missing_evidence_keys": ["approval", "regulatory"],
+    "expected_reassessed": ["tax"],
+    "expected_new": [],
+    "expected_resolved": []
+  },
+  "heritage": {
+    "initial_keys": ["warehouse", "ownership", "beneficiary", "tax"],
+    "updated_keys": ["brokerage", "ownership", "beneficiary", "tax"],
+    "initial_numbers": ["450,000"],
+    "updated_numbers": ["3,200,000", "300,000"],
+    "missing_evidence_keys": ["beneficiary", "tax"],
+    "expected_reassessed": ["warehouse", "tax"],
+    "expected_new": ["brokerage"],
+    "expected_resolved": ["warehouse"]
+  }
+}

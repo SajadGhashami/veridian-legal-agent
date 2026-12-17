@@ -1,0 +1,352 @@
+{
+  "objective": "Assess evidence and transaction readiness",
+  "events": [
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Family_Asset_Register.csv · Row 2",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "International_Advisory_Memorandum.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Family_Holding_Structure.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Proposed_Succession_Plan.docx · Paragraph 5",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Proposed_Succession_Plan.docx · Paragraph 6",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Beneficiary_Register.csv · Row 4",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "International_Advisory_Memorandum.pdf · Page 1",
+      "seconds": null
+    },
+    {
+      "tool": "read_document",
+      "status": "Recorded",
+      "detail": "Family_Holding_Structure.pdf · Page 1",
+      "seconds": null
+    }
+  ],
+  "changes": null,
+  "result": {
+    "summary": "The family should confirm who owns the company today and check why two records give different values for the same warehouse.",
+    "findings": [
+      {
+        "key": "ownership",
+        "title": "Draft current ownership contradicts holding schedule",
+        "description": "The current schedule shows 70/30, while the draft gives 65/35 and separately proposes 50/30/20.",
+        "category": "Ownership verification",
+        "severity": "High",
+        "evidence_status": "Disputed",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "70% by Mira Serrin and 30% by Luca Serrin."
+          },
+          {
+            "document": "Proposed_Succession_Plan.docx",
+            "version": 1,
+            "location": "Paragraph 6",
+            "quote": "current ownership as 65% Mira Serrin and 35% Luca Serrin."
+          },
+          {
+            "document": "Proposed_Succession_Plan.docx",
+            "version": 1,
+            "location": "Paragraph 5",
+            "quote": "50% to Mira Serrin, 30% to Luca Serrin and 20% to Inez Serrin."
+          }
+        ],
+        "counterevidence": [],
+        "action": "Obtain certified title and approval records.",
+        "lawyer_review": true
+      },
+      {
+        "key": "beneficiary",
+        "title": "Beneficiary identification incomplete",
+        "description": "The file is missing Inez Serrin’s proof of identity and signed acknowledgment.",
+        "category": "Required approvals",
+        "severity": "Medium",
+        "evidence_status": "Documented",
+        "evidence": [
+          {
+            "document": "Beneficiary_Register.csv",
+            "version": 1,
+            "location": "Row 4",
+            "quote": "Identity evidence and signed acknowledgment pending"
+          }
+        ],
+        "counterevidence": [],
+        "action": "Collect and verify the missing documents.",
+        "lawyer_review": true
+      },
+      {
+        "key": "tax",
+        "title": "Local tax and reporting questions remain open",
+        "description": "Three jurisdictions require written advice.",
+        "category": "Outstanding legal questions",
+        "severity": "High",
+        "evidence_status": "Documented",
+        "evidence": [
+          {
+            "document": "International_Advisory_Memorandum.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Tax treatment, reporting obligations and eligibility for relief remain unresolved"
+          }
+        ],
+        "counterevidence": [],
+        "action": "Obtain coordinated local assessments.",
+        "lawyer_review": true
+      },
+      {
+        "key": "warehouse",
+        "title": "Warehouse valuation discrepancy",
+        "description": "The same asset and date show EUR 3,200,000 and EUR 2,750,000.",
+        "category": "Financial disclosures",
+        "severity": "High",
+        "evidence_status": "Disputed",
+        "evidence": [
+          {
+            "document": "Family_Asset_Register.csv",
+            "version": 1,
+            "location": "Row 2",
+            "quote": "Porto Warehouse | Portugal | 3200000 | 2026-03-31"
+          },
+          {
+            "document": "International_Advisory_Memorandum.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "EUR 2,750,000 as of 31 March 2026"
+          }
+        ],
+        "counterevidence": [],
+        "action": "Request the independent valuation and reconcile both schedules.",
+        "lawyer_review": true
+      }
+    ],
+    "financial": [
+      "EUR 450,000 difference between the two 31 March 2026 warehouse valuations."
+    ],
+    "contradictions": [
+      "EUR 450,000 difference between the two 31 March 2026 warehouse valuations.",
+      "The draft current ownership differs from the existing holding schedule."
+    ],
+    "outstanding": [
+      "Obtain certified title and approval records.",
+      "Collect and verify the missing documents.",
+      "Obtain coordinated local assessments.",
+      "Request the independent valuation and reconcile both schedules."
+    ],
+    "actions": [
+      "Obtain certified title and approval records.",
+      "Collect and verify the missing documents.",
+      "Obtain coordinated local assessments."
+    ],
+    "limitations": [
+      "This review is based on sample records. Ask local counsel to check which legal rules apply.",
+      "The readiness score shows how complete the files are. A reviewer still needs to interpret them."
+    ],
+    "relationships": [
+      {
+        "source": "Mira Serrin",
+        "target": "Cedar Estuary Holdings",
+        "relationship": "70% stated existing interest",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "70% by Mira Serrin and 30% by Luca Serrin."
+          }
+        ]
+      },
+      {
+        "source": "Luca Serrin",
+        "target": "Cedar Estuary Holdings",
+        "relationship": "30% stated existing interest",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "70% by Mira Serrin and 30% by Luca Serrin."
+          }
+        ]
+      },
+      {
+        "source": "Cedar Estuary Holdings",
+        "target": "Porto Warehouse",
+        "relationship": "Current holding schedule",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "holds Porto Warehouse and Luma Ceramic Works"
+          }
+        ]
+      },
+      {
+        "source": "Cedar Estuary Holdings",
+        "target": "Luma Ceramic Works",
+        "relationship": "Current holding schedule",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "holds Porto Warehouse and Luma Ceramic Works"
+          }
+        ]
+      },
+      {
+        "source": "Porto Warehouse",
+        "target": "Portugal",
+        "relationship": "Asset jurisdiction",
+        "status": "Documented",
+        "evidence": [
+          {
+            "document": "Family_Asset_Register.csv",
+            "version": 1,
+            "location": "Row 2",
+            "quote": "Porto Warehouse | Portugal | 3200000 | 2026-03-31"
+          }
+        ]
+      },
+      {
+        "source": "Inez Serrin",
+        "target": "Succession vehicle",
+        "relationship": "Proposed interest",
+        "status": "Inferred",
+        "evidence": [
+          {
+            "document": "Proposed_Succession_Plan.docx",
+            "version": 1,
+            "location": "Paragraph 5",
+            "quote": "50% to Mira Serrin, 30% to Luca Serrin and 20% to Inez Serrin."
+          }
+        ]
+      }
+    ],
+    "challenges": [
+      {
+        "finding_key": "warehouse",
+        "original": "Warehouse valuations disagree across same-date schedules.",
+        "supporting": [
+          {
+            "document": "Family_Asset_Register.csv",
+            "version": 1,
+            "location": "Row 2",
+            "quote": "Porto Warehouse | Portugal | 3200000 | 2026-03-31"
+          },
+          {
+            "document": "International_Advisory_Memorandum.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "EUR 2,750,000 as of 31 March 2026"
+          }
+        ],
+        "counterevidence": [],
+        "interpretation": "The source schedules may use different inputs or contain a transcription error.",
+        "revised": "Retain the discrepancy while the source valuation is requested.",
+        "required": "Independent valuation evidence and the signed source schedule."
+      }
+    ],
+    "readiness": [
+      {
+        "category": "Ownership verification",
+        "status": "Incomplete",
+        "reason": "Draft and current schedules disagree.",
+        "evidence": [
+          {
+            "document": "Family_Holding_Structure.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "70% by Mira Serrin and 30% by Luca Serrin."
+          },
+          {
+            "document": "Proposed_Succession_Plan.docx",
+            "version": 1,
+            "location": "Paragraph 6",
+            "quote": "current ownership as 65% Mira Serrin and 35% Luca Serrin."
+          }
+        ]
+      },
+      {
+        "category": "Financial disclosures",
+        "status": "Incomplete",
+        "reason": "EUR 450,000 difference between the two 31 March 2026 warehouse valuations.",
+        "evidence": [
+          {
+            "document": "Family_Asset_Register.csv",
+            "version": 1,
+            "location": "Row 2",
+            "quote": "Porto Warehouse | Portugal | 3200000 | 2026-03-31"
+          },
+          {
+            "document": "International_Advisory_Memorandum.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "EUR 2,750,000 as of 31 March 2026"
+          }
+        ]
+      },
+      {
+        "category": "Required approvals",
+        "status": "Incomplete",
+        "reason": "Beneficiary package incomplete.",
+        "evidence": [
+          {
+            "document": "Beneficiary_Register.csv",
+            "version": 1,
+            "location": "Row 4",
+            "quote": "Identity evidence and signed acknowledgment pending"
+          }
+        ]
+      },
+      {
+        "category": "Outstanding legal questions",
+        "status": "Unresolved",
+        "reason": "Local advice pending.",
+        "evidence": [
+          {
+            "document": "International_Advisory_Memorandum.pdf",
+            "version": 1,
+            "location": "Page 1",
+            "quote": "Tax treatment, reporting obligations and eligibility for relief remain unresolved"
+          }
+        ]
+      }
+    ],
+    "resolved_keys": []
+  }
+}
